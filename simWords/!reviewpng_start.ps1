@@ -1,5 +1,5 @@
 param(
-    [string]$Folder = "D:\HostGatorFiles\public_html\notes\simTemp",
+    [string]$Folder = "D:\HostGatorFiles\public_html\notes\notWords",
     [int]$Port = 8081
 )
 

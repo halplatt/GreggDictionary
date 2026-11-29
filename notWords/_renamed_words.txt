@@ -1,0 +1,21 @@
+remote-control,remote control
+reproduction-proof,reproduction proof
+short-circuit,short circuit
+stock-exchange,stock exchange
+surrender-value,surrender value
+table-of-contents,table of contents
+title-page,title page
+trade-mark,trade mark
+air-coach,air coach
+air-travel-card,air-travel card
+common-stock,common stock
+disk-jockey,disk jockey
+family-plan,family plan
+federal-reserve-bank,federal reserve bank
+galley-proof,galley proof
+head-wind,head wind
+house-organ,house organ
+letter-of-credit,letter of credit
+marine-insurance,marine insurance
+net-profit,net profit
+recurrence-rate,recurrence rate

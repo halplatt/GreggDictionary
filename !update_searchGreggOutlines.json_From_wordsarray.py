@@ -26,7 +26,7 @@ def load_words(path):
 
 def run(version, dry_run, log):
     words_path = BASE / f"{version}Words" / "!words.array.js"
-    json_path = BASE / f"{version}Dictionary" / "!searchGSText.json"
+    json_path = BASE / f"{version}Dictionary" / "!searchGreggOutlines.json"
     bak_path = json_path.with_name(json_path.name + ".bak")
 
     words = load_words(words_path)
@@ -57,11 +57,12 @@ def run(version, dry_run, log):
     log(f"Words in array: {len(words)}; words {'to add' if dry_run else 'added'}: {len(added)}")
     for w in added:
         log(f"  + {w}")
+    return len(added), len(entries)
 
 
 def main():
     root = tk.Tk()
-    root.title("Update !searchGSText.json from words array")
+    root.title("Update !searchGreggOutlines.json from words array")
     root.geometry("520x420")
 
     top = ttk.Frame(root, padding=8)
@@ -83,13 +84,21 @@ def main():
 
     def start():
         out.delete("1.0", "end")
+        selected_version = version.get()
+        dry_run = dry.get()
         try:
-            run(version.get(), dry.get(), log)
+            added, total = run(selected_version, dry_run, log)
         except Exception as ex:
             messagebox.showerror("Error", str(ex))
             log(f"ERROR: {ex}")
+        else:
+            if dry_run:
+                message = f"Dry run complete for {selected_version}.\n0 records written; {added} would be added."
+            else:
+                message = f"Completed {selected_version}.\n{total} records written; {added} added."
+            messagebox.showinfo("Complete", message)
 
-    ttk.Button(top, text="Start", command=start).pack(side="right")
+    ttk.Button(top, text="RUN", command=start).pack(side="right")
     root.mainloop()
 
 
