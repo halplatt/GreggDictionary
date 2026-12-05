@@ -70,7 +70,7 @@ It includes a search interface with various buttons that trigger different searc
 		<script type="text/javascript" src="djsWords/!words.array.js?v=2025.0507.11:11am"></script>
 		<script>
        		document.addEventListener('DOMContentLoaded', function() {
-    			document.getElementById('version').innerHTML = "v2026.1028@06:17pm random";
+    			document.getElementById('version').innerHTML = "V2026.1205 prePhrases";
 				// array = renamed dataset.djs.js to dataseet.non-ann.js
 				if (public_domain_only === 'pd') {
 					document.getElementById('version').innerHTML += "<br><i>items in the public domain.</i>";
@@ -336,6 +336,8 @@ It includes a search interface with various buttons that trigger different searc
 							lastButton = 'refreshPreWord'
 						} else if (savedButton === 'refreshAnnPhrase') {
 							lastButton = 'refreshAnnPhrase'
+						} else if (savedButton === 'refreshPrePhrase') {
+							lastButton = 'refreshPrePhrase'
 						} else {
 							lastButton = 'refreshAnnWord'
 						}
@@ -423,7 +425,7 @@ It includes a search interface with various buttons that trigger different searc
 					refreshNotWord: () => notWord,
 					refreshSimWord: () => simWord, refreshSimName: () => simName, refreshSimPhrase: () => simPhrase,
 					refreshAnnWord: () => ann_dict, refreshAnnPhrase: () => annPhrase,
-					refreshPreWord: () => preWord
+					refreshPreWord: () => preWord, refreshPrePhrase: () => prePhrase
 				};
 				let list;
 				try {
@@ -984,6 +986,19 @@ function refreshAnnPhrase(cntAdj) {
 	path = path.concat(wordId, '.png" style="width:60%">');
 	document.getElementById('record').innerHTML = path;
 }
+function refreshPrePhrase(cntAdj) {
+	setLastButton('refreshPrePhrase');
+	pageCntAdj(cntAdj, prePhrase);
+	hideSuggestion()
+	loadAboutPrePhrase()
+	document.getElementById('gsdTitle').innerHTML = "Gregg Anniversary Shorthand (Phrases)";
+	var word = getTrimmedTxt1();
+	var wordId = findIdx(word,prePhrase);
+	var path = '<img src="preWords/' + word + '.png" title="' + word + '" alt="' + word + '" onerror="this.outerHTML=\'<span>Outline not available</span>\'"><br>';
+	path += '<img src="preDictionary/prePhrases/';
+	path = path.concat(wordId, '.png" style="width:60%">');
+	document.getElementById('record').innerHTML = path;
+}
 function refreshPreWord(cntAdj) {
 	setLastButton('refreshPreWord');
 	pageCntAdj(cntAdj, preWord);
@@ -1102,6 +1117,14 @@ function loadAboutAnnPhrase() {
 	aboutText = aboutText.concat("<b>Page from</b> <i>Gregg Shorthand Phrase Book (1930),</i> a book published by The Gregg Publishing Company in 1930, forms written by Harriet M. Johnson.");
 	if (public_domain_only == '') {
 		aboutText = aboutText.concat(" A <a href=\"./annDictionary/AnnPhrasebook.pdf\" target=\"_blank\">pdf version here</a>.");
+	}
+	document.getElementById('about').innerHTML = aboutText;
+}
+function loadAboutPrePhrase() {
+	var aboutText = "";
+	aboutText = aboutText.concat("<i><b>Page from</b> Gregg Shorthand Dictionary (1916),</i> a book published by The Gregg Publishing Company in 1916, including 17,000 shorthand forms written by Alice Rinne Hagar.");
+	if (public_domain_only == '') {
+		aboutText = aboutText.concat(" A <a href=\"https://greggshorthand.github.io/gsd.pdf\" target=\"_blank\">pdf version</a> dictionary can be found on <a href=\"https://greggshorthand.github.io\" target=\"_blank\">this site</a>.");
 	}
 	document.getElementById('about').innerHTML = aboutText;
 }
@@ -1317,6 +1340,9 @@ async function getPageByNumber(pageNumber) { //returns the page object for a giv
 							</div>
 							<div class="inner">
 								<button id="btn24" class="pre" onclick="refreshPreWord()" accesskey="p" title="Alt+p"><b>P</b>re-anniversary</button>
+                            </div>
+							<div class="inner">
+								<button id="btn26" class="pre" onclick="refreshPrePhrase()" title="Gregg Anniversary Shorthand (Phrases)">Pre<b>P</b>hrase</button>
                             </div>
 							<div class="inner">
                                 <button id="btn23" class="not" onclick="refreshNotWord()">Notehand</button>

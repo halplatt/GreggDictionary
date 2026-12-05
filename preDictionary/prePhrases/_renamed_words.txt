@@ -1,0 +1,136 @@
+p_Page_021,able to say
+p_Page_022,after dinner speech
+p_Page_023,all over the world
+p_Page_024,and I will expect
+p_Page_025,a pound
+p_Page_026,as per our
+p_Page_027,as well as possible
+p_Page_028,at such a moment
+p_Page_029,back and forth
+p_Page_030,best way
+p_Page_031,by express
+p_Page_032,call his attention
+p_Page_033,can you think
+p_Page_034,construe the
+p_Page_035,day after day
+p_Page_036,does not
+p_Page_037,each of these
+p_Page_038,fact that
+p_Page_039,for a considerable length of time
+p_Page_040,for next year
+p_Page_041,for there is not
+p_Page_042,from them
+p_Page_043,General Agent
+p_Page_044,had been
+p_Page_045,have done
+p_Page_046,he could not be
+p_Page_047,he will have
+p_Page_048,I always
+p_Page_049,I believe there was
+p_Page_050,I do not judge
+p_Page_051,if it were possible
+p_Page_052,if you do not write me
+p_Page_053,I have come
+p_Page_054,Illinois Central
+p_Page_055,in a few weeks
+p_Page_056,in general
+p_Page_057,in our judgment
+p_Page_058,in reply would say
+p_Page_059,in the matter
+p_Page_060,into that
+p_Page_061,I say
+p_Page_062,I should be sorry
+p_Page_063,it is possible
+p_Page_064,it will reach you
+p_Page_065,Jesus Christ
+p_Page_066,kind favor
+p_Page_067,ladies and gentlemen
+p_Page_068,life insurance
+p_Page_069,mailing you
+p_Page_070,members of the board
+p_Page_071,National Express Company
+p_Page_072,northern division
+p_Page_073,of all
+p_Page_074,of today
+p_Page_075,on her side
+p_Page_076,on these occasions
+p_Page_077,ought to be
+p_Page_078,paid up policy
+p_Page_079,please remember that
+p_Page_080,prompt attention
+p_Page_081,question at issue
+p_Page_082,railroad business
+p_Page_083,Safe Deposit & Trust Company
+p_Page_084,shall be glad to receive
+p_Page_085,so far as I can
+p_Page_086,so there must be
+p_Page_087,take into consideration
+p_Page_088,that may be done
+p_Page_089,there are some things
+p_Page_090,they have known
+p_Page_091,this account
+p_Page_092,this time
+p_Page_093,to call his attention
+p_Page_094,to it
+p_Page_095,to sell
+p_Page_096,to work
+p_Page_097,under any
+p_Page_098,Very cordially yours
+p_Page_099,war department
+p_Page_100,we are sorry to say
+p_Page_101,we did
+p_Page_102,we have today
+p_Page_103,we remain, Yours respectfully
+p_Page_104,we told him
+p_Page_105,we would advise
+p_Page_106,what right
+p_Page_107,where it was
+p_Page_108,which we
+p_Page_109,who is now
+p_Page_110,will receive prompt attention
+p_Page_111,with the least possible delay
+p_Page_112,year after year
+p_Page_113,you cannot be
+p_Page_114,you have known
+p_Page_115,you must go
+p_Page_116,Yours very sincerely
+p_Page_117,you wish
+p_Page_001,a01
+p_Page_002,a02
+p_Page_003,a03
+p_Page_004,a04
+p_Page_005,a05
+p_Page_006,a06
+p_Page_007,a07
+p_Page_008,a08
+p_Page_009,a09
+p_Page_010,a10
+p_Page_011,a11
+p_Page_012,a12
+p_Page_013,a13
+p_Page_014,a14
+p_Page_015,a15
+p_Page_016,a16
+p_Page_017,a17
+p_Page_018,a18
+p_Page_019,a19
+p_Page_020,a20
+a02,02
+a03,03
+a04,04
+a05,05
+a06,06
+a07,07
+a08,08
+a09,09
+a10,10
+a11,11
+a12,12
+a13,13
+a14,14
+a15,15
+a16,16
+a17,17
+a18,18
+a19,19
+a20,20
