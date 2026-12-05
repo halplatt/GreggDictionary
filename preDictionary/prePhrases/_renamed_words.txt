@@ -134,3 +134,9 @@ a17,17
 a18,18
 a19,19
 a20,20
+a pound,apound
+I have come,Ihave come
+I say,Isay
+I should be sorry,Ishould be sorry
+you must go,youmust go
+you wish,youwish

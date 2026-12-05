@@ -1,19 +1,6 @@
-a02,02
-a03,03
-a04,04
-a05,05
-a06,06
-a07,07
-a08,08
-a09,09
-a10,10
-a11,11
-a12,12
-a13,13
-a14,14
-a15,15
-a16,16
-a17,17
-a18,18
-a19,19
-a20,20
+a pound,apound
+I have come,Ihave come
+I say,Isay
+I should be sorry,Ishould be sorry
+you must go,youmust go
+you wish,youwish
