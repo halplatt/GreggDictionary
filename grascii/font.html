@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gregg Shorthand Font Demo</title>
+
+<style>
+    @font-face {
+        font-family: "Grascii";
+        src: url("Grascii-Regular.otf") format("opentype");
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+    }
+
+    .container {
+        display: flex;
+        gap: 20px;
+    }
+
+    textarea {
+        width: 50%;
+        height: 400px;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    #input {
+        font-family: monospace;
+        font-size: 24px;
+    }
+
+    #output {
+        font-family: "Grascii";
+        font-size: 64px;
+        font-variant-ligatures: common-ligatures
+                               contextual;
+        font-feature-settings: "liga" 1,
+                               "clig" 1,
+                               "calt" 1,
+                               "curs" 1;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Gregg Shorthand Font Demo</h1>
+
+<label>
+    Font Size:
+    <input type="range" min="24" max="120"
+           value="64"
+           oninput="output.style.fontSize =
+                    this.value + 'px'">
+</label>
+
+<p></p>
+
+<div class="container">
+    <textarea id="input"
+              spellcheck="false"
+              oninput="output.value = this.value"
+    >tip 'er ef u ush. Bt dnt kmplan ef t dusnt uk</textarea>
+
+    <textarea id="output"
+              spellcheck="false"
+              readonly></textarea>
+</div>
+
+<script>
+    const input = document.getElementById("input");
+    const output = document.getElementById("output");
+
+    output.value = input.value;
+</script>
+
+</body>
+</html>
