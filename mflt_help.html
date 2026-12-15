@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help: The First Letter Technique</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 42rem; margin: 2rem auto;
+         padding: 0 1rem; line-height: 1.6; color: #222; background: #fff; }
+  h1, h2 { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.25; }
+  h1 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .25rem; }
+  pre { background: #f5f5f5; padding: .75rem 1rem; border-radius: 6px; overflow-x: auto;
+        font-size: 1rem; line-height: 1.5; }
+  ol { padding-left: 1.5rem; }
+  li { margin-bottom: .6rem; }
+</style>
+</head>
+<body>
+<main id="content"></main>
+
+<!-- ============================================================
+     EDIT THE HELP TEXT BELOW. Plain Markdown, no HTML needed.
+       # Heading        ## Subheading      **bold**
+       1. numbered list (one item per line)
+       Blank line between paragraphs.
+       Indent a line 4 spaces for fixed-width text.
+     ============================================================ -->
+<script type="text/markdown" id="help-text">
+# The First Letter Technique
+
+## How to use it
+
+Paste your dialogue into the left panel and press **Convert**. The right panel shows each line with every word reduced to its first letter. For example:
+
+<div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-start; margin:1rem 0">
+  <div style="flex:1; min-width:12rem">
+    <div style="font:600 .85rem system-ui, sans-serif; color:#555; margin-bottom:.25rem">Left panel: your dialogue</div>
+    <pre style="margin:0; background:#fff; border:1px solid #ccc; border-radius:4px; padding:.6rem .8rem">To be, or not to be,
+that is the question</pre>
+  </div>
+  <div style="flex:1; min-width:12rem">
+    <div style="font:600 .85rem system-ui, sans-serif; color:#555; margin-bottom:.25rem">Right panel: first letters</div>
+    <pre style="margin:0; background:#fff; border:1px solid #ccc; border-radius:4px; padding:.6rem .8rem">T b, o n t b,
+t i t q</pre>
+  </div>
+</div>
+
+## Why it works
+
+Memorizing happens in two stages. First you take the material in, using whatever helps you remember: listening to a recording, reading aloud, linking lines to images, or a method like the memory palace, where you place each passage at a spot along a familiar route. Then you have to test yourself, recalling the lines without looking. Learning researchers call this the testing effect. It is one of the most consistent findings in the field, and it's what makes memories last.
+
+Between those stages there's a gap. Right after study, you may not be able to recall a line from nothing. The first letter version fills that gap. Each letter gives you just enough of a cue to bring back the word without giving it to you. Your memory still does the work, and each successful recall strengthens whatever strategy you used to learn the line in the first place. If you built a memory palace, for example, the letters help you walk through it and check that every room holds the right words.
+
+Think of it as training wheels on a bicycle. The letters keep you upright while you build confidence, and you rely on them less as you practice until you can recite the dialogue unaided.
+
+## Suggested practice
+
+1. Learn the dialogue with the methods that work for you: listen to it, read it aloud, or build images or a memory palace.
+2. Recite from the first letter version in the right panel. Check the full text in the left panel only when you're stuck, and if a line keeps failing, go back and strengthen how you learned it.
+3. Once you can get through it cleanly, recite with no prompts at all. Go back to the letters for any passage that slips.
+</script>
+<!-- ================= END OF HELP TEXT ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  (function () {
+    var md = document.getElementById('help-text').textContent;
+    var target = document.getElementById('content');
+    if (window.marked) {
+      target.innerHTML = marked.parse(md);
+    } else {
+      // Offline or library unavailable: show the plain text instead.
+      var pre = document.createElement('pre');
+      pre.textContent = md;
+      target.appendChild(pre);
+    }
+  })();
+</script>
+</body>
+</html>

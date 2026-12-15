@@ -18,7 +18,8 @@
     </head>
 <body>
 <h1>Memorize First Letter Technique</h1>
-<p style="color: #999; font-size: 12px; margin-top: -10px;">v2026.1214 1:27pm</p>
+<p style="color: #999; font-size: 12px; margin-top: -10px;">v2026.1214 10:14PM</p>
+<p><a href="mflt_help.html">How it works &amp; tips for memorizing</a></p>
 <p>Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to use the keyboard shortcut for the "Convert" button.</p>
 <style>
     body {
@@ -86,13 +87,48 @@
         border: 1px solid #ccc;
         border-radius: 5px;
         padding: 10px;
-        resize: both;
+        resize: none;
         min-width: 300px;
-        min-height: 200px;
+        min-height: 60px;
     }
 
     textarea[name="inputField"] {
-        overflow-y: scroll;
+        overflow-y: hidden;
+    }
+
+    #oneletteroutput {
+        overflow-y: hidden;
+    }
+
+    .textarea-resizer {
+        position: relative;
+        display: inline-block;
+        line-height: 0;
+    }
+
+    .resize-handle {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        z-index: 2;
+        width: 18px;
+        height: 18px;
+        cursor: nwse-resize;
+        border: 1px solid #999;
+        border-radius: 3px;
+        background:
+            linear-gradient(135deg,
+                transparent 0 25%, #777 25% 32%,
+                transparent 32% 43%, #777 43% 50%,
+                transparent 50% 61%, #777 61% 68%,
+                transparent 68%);
+        background-color: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .resize-handle:focus {
+        outline: 2px solid #4CAF50;
+        outline-offset: 1px;
     }
 </style>
 <script language="javascript">
@@ -195,14 +231,90 @@ function insertLineBreaks(textarea, charLimit) {
         document.body.removeChild(tempElement);
         outputTextarea.style.width = (maxWidth + 20) + 'px';
     }
+
+    function fitTextareaHeights() {
+        const inputTextarea = document.getElementsByName('inputField')[0];
+        const outputTextarea = document.getElementById('oneletteroutput');
+
+        inputTextarea.style.height = 'auto';
+        outputTextarea.style.height = 'auto';
+
+        const contentHeight = textarea => {
+            const style = window.getComputedStyle(textarea);
+            return textarea.scrollHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        };
+        const height = Math.max(60, contentHeight(inputTextarea), contentHeight(outputTextarea));
+
+        inputTextarea.style.height = height + 'px';
+        outputTextarea.style.height = height + 'px';
+    }
+
+    function addTopResizeHandle(handle) {
+        const textarea = handle.parentElement.querySelector('textarea');
+        const inputTextarea = document.getElementsByName('inputField')[0];
+        const outputTextarea = document.getElementById('oneletteroutput');
+
+        const resize = (deltaX, deltaY) => {
+            const width = Math.max(300, Number(handle.dataset.startWidth) + deltaX);
+            const height = Math.max(60, Number(handle.dataset.startHeight) + deltaY);
+            textarea.style.width = width + 'px';
+            textarea.style.height = height + 'px';
+            inputTextarea.style.height = height + 'px';
+            outputTextarea.style.height = height + 'px';
+            requestAnimationFrame(fitTextareaHeights);
+        };
+
+        handle.addEventListener('pointerdown', function(event) {
+            event.preventDefault();
+            handle.dataset.startWidth = textarea.offsetWidth;
+            handle.dataset.startHeight = textarea.offsetHeight;
+            handle.dataset.startX = event.clientX;
+            handle.dataset.startY = event.clientY;
+            handle.setPointerCapture(event.pointerId);
+        });
+
+        handle.addEventListener('pointermove', function(event) {
+            if (!handle.hasPointerCapture(event.pointerId)) return;
+            const deltaX = event.clientX - Number(handle.dataset.startX);
+            const deltaY = event.clientY - Number(handle.dataset.startY);
+            resize(deltaX, deltaY);
+        });
+
+        handle.addEventListener('pointerup', function(event) {
+            if (handle.hasPointerCapture(event.pointerId)) {
+                handle.releasePointerCapture(event.pointerId);
+            }
+        });
+
+        handle.addEventListener('keydown', function(event) {
+            if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+            event.preventDefault();
+            const widthDelta = event.key === 'ArrowLeft' ? -10 : event.key === 'ArrowRight' ? 10 : 0;
+            const heightDelta = event.key === 'ArrowUp' ? -10 : event.key === 'ArrowDown' ? 10 : 0;
+            handle.dataset.startWidth = textarea.offsetWidth;
+            handle.dataset.startHeight = textarea.offsetHeight;
+            resize(widthDelta, heightDelta);
+        });
+    }
     
 
     window.addEventListener('load', function() {
         syncScroll();
         const inputField = document.getElementsByName('inputField')[0];
+        const outputField = document.getElementById('oneletteroutput');
+        inputField.addEventListener('input', fitTextareaHeights);
+        outputField.addEventListener('input', fitTextareaHeights);
         updateInputColumns(inputField);
-        new ResizeObserver(() => updateInputColumns(inputField)).observe(inputField);
-        document.fonts.ready.then(() => updateInputColumns(inputField));
+        new ResizeObserver(() => {
+            updateInputColumns(inputField);
+            fitTextareaHeights();
+        }).observe(inputField);
+        document.fonts.ready.then(() => {
+            updateInputColumns(inputField);
+            fitTextareaHeights();
+        });
+        fitTextareaHeights();
+        document.querySelectorAll('.resize-handle').forEach(addTopResizeHandle);
     });
 
         function triggerConvert() {
@@ -239,6 +351,7 @@ function insertLineBreaks(textarea, charLimit) {
   	outputField.value = transformedLines.join('\n');
 	
   	adjustOutputColumnWidth();
+  	fitTextareaHeights();
   }
 
 </script>
@@ -247,10 +360,16 @@ function insertLineBreaks(textarea, charLimit) {
 </div>
 <div class="row">
    <div class="column">
-        <textarea name="inputField" rows="50" cols="55" autofocus></textarea><br>
+        <div class="textarea-resizer">
+            <textarea name="inputField" rows="2" cols="55" autofocus></textarea>
+            <div class="resize-handle" role="button" tabindex="0" aria-label="Resize input panel"></div>
+        </div><br>
     </div>
     <div class="column">
-        <textarea id="oneletteroutput" rows="50" cols="55"></textarea>
+        <div class="textarea-resizer">
+            <textarea id="oneletteroutput" rows="2" cols="55"></textarea>
+            <div class="resize-handle" role="button" tabindex="0" aria-label="Resize output panel"></div>
+        </div>
     </div>
 </div>
 
