@@ -114,6 +114,7 @@
         width: 18px;
         height: 18px;
         cursor: nwse-resize;
+        touch-action: none;
         border: 1px solid #999;
         border-radius: 3px;
         background:
@@ -129,6 +130,14 @@
     .resize-handle:focus {
         outline: 2px solid #4CAF50;
         outline-offset: 1px;
+    }
+
+    @media (pointer: coarse) {
+        .resize-handle::after {
+            content: "";
+            position: absolute;
+            inset: -13px;
+        }
     }
 </style>
 <script language="javascript">
@@ -266,8 +275,9 @@ function insertLineBreaks(textarea, charLimit) {
 
         handle.addEventListener('pointerdown', function(event) {
             event.preventDefault();
-            handle.dataset.startWidth = textarea.offsetWidth;
-            handle.dataset.startHeight = textarea.offsetHeight;
+            const style = window.getComputedStyle(textarea);
+            handle.dataset.startWidth = parseFloat(style.width);
+            handle.dataset.startHeight = parseFloat(style.height);
             handle.dataset.startX = event.clientX;
             handle.dataset.startY = event.clientY;
             handle.setPointerCapture(event.pointerId);
@@ -291,8 +301,9 @@ function insertLineBreaks(textarea, charLimit) {
             event.preventDefault();
             const widthDelta = event.key === 'ArrowLeft' ? -10 : event.key === 'ArrowRight' ? 10 : 0;
             const heightDelta = event.key === 'ArrowUp' ? -10 : event.key === 'ArrowDown' ? 10 : 0;
-            handle.dataset.startWidth = textarea.offsetWidth;
-            handle.dataset.startHeight = textarea.offsetHeight;
+            const style = window.getComputedStyle(textarea);
+            handle.dataset.startWidth = parseFloat(style.width);
+            handle.dataset.startHeight = parseFloat(style.height);
             resize(widthDelta, heightDelta);
         });
     }
