@@ -1,0 +1,379 @@
+<!--
+4/2/2023 This version adds linebreaks when necessary but respects exising ones
+ -->
+<!DOCTYPE html>
+<html>
+    <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G2279BJEMY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G2279BJEMY');
+</script>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet">
+    </head>
+<body>
+<h1>Memorize First Letter Technique</h1>
+<p style="color: #999; font-size: 12px; margin-top: -10px;">v2026.1214 10:14PM</p>
+<p><a href="mflt_help.html">How it works &amp; tips for memorizing</a></p>
+<p>Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to use the keyboard shortcut for the "Convert" button.</p>
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        margin: 20px;
+        line-height: 1.6;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+    }
+
+    kbd {
+        display: inline-block;
+        padding: 1px 5px;
+        font-size: 12px;
+        line-height: 1;
+        background-color: #f7f7f7;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        box-shadow: 0 1px 0 rgba(0,0,0,.2),0 0 0 2px #fff inset;
+        margin: 0 .1em;
+        text-shadow: 0 1px 0 #fff;
+    }
+
+    .column {
+        float: left;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .row {
+        min-width: 800px; /* Adjust this value to the minimum width you want for both columns combined */
+    }
+
+    /* Clear floats after the columns */
+    .row:after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    input[type="button"] {
+        background-color: #4CAF50;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        margin: 10px 0;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    input[type="button"]:hover {
+        background-color: #45a049;
+    }
+
+    textarea {
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-size: 16px;
+        tab-size: 1;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+        resize: none;
+        min-width: 300px;
+        min-height: 60px;
+    }
+
+    textarea[name="inputField"] {
+        overflow-y: hidden;
+    }
+
+    #oneletteroutput {
+        overflow-y: hidden;
+    }
+
+    .textarea-resizer {
+        position: relative;
+        display: inline-block;
+        line-height: 0;
+    }
+
+    .resize-handle {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        z-index: 2;
+        width: 18px;
+        height: 18px;
+        cursor: nwse-resize;
+        border: 1px solid #999;
+        border-radius: 3px;
+        background:
+            linear-gradient(135deg,
+                transparent 0 25%, #777 25% 32%,
+                transparent 32% 43%, #777 43% 50%,
+                transparent 50% 61%, #777 61% 68%,
+                transparent 68%);
+        background-color: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .resize-handle:focus {
+        outline: 2px solid #4CAF50;
+        outline-offset: 1px;
+    }
+</style>
+<script language="javascript">
+    var setInnerHTML = function( id, str ){
+        if(!document.getElementById) return; // Not Supported
+        if(document.getElementById){
+            document.getElementById(id).innerHTML = str;
+        }
+    }
+
+    var firstLetter = function(str){
+        return str.replace(/([a-zA-Z])\w*/g,"$1");
+    }     
+
+function updateInputColumns(textarea) {
+    const style = window.getComputedStyle(textarea);
+    if (!textarea.style.width) {
+        const outerWidth = textarea.getBoundingClientRect().width;
+        textarea.style.width = (outerWidth - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth)
+            - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)) + 'px';
+    }
+
+    const measure = document.createElement('span');
+    measure.style.font = style.font;
+    measure.style.position = 'absolute';
+    measure.style.visibility = 'hidden';
+    measure.style.whiteSpace = 'pre';
+    measure.textContent = 'M'.repeat(100);
+    document.body.appendChild(measure);
+    const charWidth = measure.getBoundingClientRect().width / 100;
+    measure.remove();
+
+    const contentWidth = parseFloat(style.width);
+    const columns = Math.max(1, Math.floor(contentWidth / charWidth));
+    if (textarea.cols !== columns) {
+        textarea.cols = columns;
+    }
+    return columns;
+}
+
+function insertLineBreaks(textarea, charLimit) {
+    const result = [];
+
+    textarea.value.split('\n').forEach(line => {
+        let remaining = Array.from(line);
+        while (remaining.length > charLimit) {
+            let breakAt = -1;
+            for (let i = charLimit; i > 0; i--) {
+                if ((remaining[i] === ' ' || remaining[i] === '\t') &&
+                    remaining.slice(0, i).some(char => char !== ' ' && char !== '\t')) {
+                    breakAt = i;
+                    break;
+                }
+            }
+
+            if (breakAt < 0) {
+                breakAt = charLimit;
+                result.push(remaining.slice(0, breakAt).join(''));
+                remaining = remaining.slice(breakAt);
+            } else {
+                result.push(remaining.slice(0, breakAt).join(''));
+                remaining = remaining.slice(breakAt + 1);
+            }
+        }
+        result.push(remaining.join(''));
+    });
+
+    textarea.value = result.join('\n');
+}
+
+    function syncScroll() {
+        const inputField = document.getElementsByName('inputField')[0];
+        const outputField = document.getElementById('oneletteroutput');
+        
+        // Sync vertical scroll
+        inputField.addEventListener('scroll', () => {
+            outputField.scrollTop = inputField.scrollTop;
+        });
+        
+        outputField.addEventListener('scroll', () => {
+            inputField.scrollTop = outputField.scrollTop;
+        });
+    }
+    
+    function adjustOutputColumnWidth() {
+        const outputTextarea = document.getElementById('oneletteroutput');
+        const lines = outputTextarea.value.split('\n');
+        const tempElement = document.createElement('span');
+        tempElement.style.visibility = 'hidden';
+        tempElement.style.font = window.getComputedStyle(outputTextarea, null).getPropertyValue('font');
+        tempElement.style.whiteSpace = 'pre';
+        document.body.appendChild(tempElement);
+
+        let maxWidth = 0;
+        lines.forEach(line => {
+            tempElement.textContent = line;
+            maxWidth = Math.max(maxWidth, tempElement.offsetWidth);
+        });
+
+        document.body.removeChild(tempElement);
+        outputTextarea.style.width = (maxWidth + 20) + 'px';
+    }
+
+    function fitTextareaHeights() {
+        const inputTextarea = document.getElementsByName('inputField')[0];
+        const outputTextarea = document.getElementById('oneletteroutput');
+
+        inputTextarea.style.height = 'auto';
+        outputTextarea.style.height = 'auto';
+
+        const contentHeight = textarea => {
+            const style = window.getComputedStyle(textarea);
+            return textarea.scrollHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        };
+        const height = Math.max(60, contentHeight(inputTextarea), contentHeight(outputTextarea));
+
+        inputTextarea.style.height = height + 'px';
+        outputTextarea.style.height = height + 'px';
+    }
+
+    function addTopResizeHandle(handle) {
+        const textarea = handle.parentElement.querySelector('textarea');
+        const inputTextarea = document.getElementsByName('inputField')[0];
+        const outputTextarea = document.getElementById('oneletteroutput');
+
+        const resize = (deltaX, deltaY) => {
+            const width = Math.max(300, Number(handle.dataset.startWidth) + deltaX);
+            const height = Math.max(60, Number(handle.dataset.startHeight) + deltaY);
+            textarea.style.width = width + 'px';
+            textarea.style.height = height + 'px';
+            inputTextarea.style.height = height + 'px';
+            outputTextarea.style.height = height + 'px';
+            requestAnimationFrame(fitTextareaHeights);
+        };
+
+        handle.addEventListener('pointerdown', function(event) {
+            event.preventDefault();
+            handle.dataset.startWidth = textarea.offsetWidth;
+            handle.dataset.startHeight = textarea.offsetHeight;
+            handle.dataset.startX = event.clientX;
+            handle.dataset.startY = event.clientY;
+            handle.setPointerCapture(event.pointerId);
+        });
+
+        handle.addEventListener('pointermove', function(event) {
+            if (!handle.hasPointerCapture(event.pointerId)) return;
+            const deltaX = event.clientX - Number(handle.dataset.startX);
+            const deltaY = event.clientY - Number(handle.dataset.startY);
+            resize(deltaX, deltaY);
+        });
+
+        handle.addEventListener('pointerup', function(event) {
+            if (handle.hasPointerCapture(event.pointerId)) {
+                handle.releasePointerCapture(event.pointerId);
+            }
+        });
+
+        handle.addEventListener('keydown', function(event) {
+            if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+            event.preventDefault();
+            const widthDelta = event.key === 'ArrowLeft' ? -10 : event.key === 'ArrowRight' ? 10 : 0;
+            const heightDelta = event.key === 'ArrowUp' ? -10 : event.key === 'ArrowDown' ? 10 : 0;
+            handle.dataset.startWidth = textarea.offsetWidth;
+            handle.dataset.startHeight = textarea.offsetHeight;
+            resize(widthDelta, heightDelta);
+        });
+    }
+    
+
+    window.addEventListener('load', function() {
+        syncScroll();
+        const inputField = document.getElementsByName('inputField')[0];
+        const outputField = document.getElementById('oneletteroutput');
+        inputField.addEventListener('input', fitTextareaHeights);
+        outputField.addEventListener('input', fitTextareaHeights);
+        updateInputColumns(inputField);
+        new ResizeObserver(() => {
+            updateInputColumns(inputField);
+            fitTextareaHeights();
+        }).observe(inputField);
+        document.fonts.ready.then(() => {
+            updateInputColumns(inputField);
+            fitTextareaHeights();
+        });
+        fitTextareaHeights();
+        document.querySelectorAll('.resize-handle').forEach(addTopResizeHandle);
+    });
+
+        function triggerConvert() {
+        const convertButton = document.querySelector('input[value="Convert"]');
+        convertButton.click();
+    }
+
+    // Add a keydown event listener for the keyboard shortcut
+    document.addEventListener('keydown', function(event) {
+        // Check if the desired key combination is pressed (e.g., Ctrl+Enter)
+        if (event.ctrlKey && event.key === 'Enter') {
+            event.preventDefault();
+            triggerConvert();
+        }
+    });
+    
+  function processText() {
+  	const inputField = document.getElementsByName('inputField')[0];
+  	const outputField = document.getElementById('oneletteroutput');
+  	const charLimit = updateInputColumns(inputField);
+  	
+  	// Apply line breaks to input (respects existing newlines)
+  	insertLineBreaks(inputField, charLimit);
+  	
+  	// Get the lines from the formatted input
+  	let lines = inputField.value.split('\n');
+  	
+  	// Apply firstLetter transformation to each line
+  	const transformedLines = lines.map(line => {
+  		return firstLetter(line);
+  	});
+  	
+  	// Set the output with the exact same line structure
+  	outputField.value = transformedLines.join('\n');
+	
+  	adjustOutputColumnWidth();
+  	fitTextareaHeights();
+  }
+
+</script>
+<div id="buttons">
+<input type="button" value="Convert" onclick="processText();">
+</div>
+<div class="row">
+   <div class="column">
+        <div class="textarea-resizer">
+            <textarea name="inputField" rows="2" cols="55" autofocus></textarea>
+            <div class="resize-handle" role="button" tabindex="0" aria-label="Resize input panel"></div>
+        </div><br>
+    </div>
+    <div class="column">
+        <div class="textarea-resizer">
+            <textarea id="oneletteroutput" rows="2" cols="55"></textarea>
+            <div class="resize-handle" role="button" tabindex="0" aria-label="Resize output panel"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0f3ae1b6850f47ac95ad01240d8f680d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
