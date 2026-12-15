@@ -14,9 +14,11 @@
 </script>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet">
     </head>
 <body>
 <h1>Memorize First Letter Technique</h1>
+<p style="color: #999; font-size: 12px; margin-top: -10px;">v2026.1214 1:27pm</p>
 <p>Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to use the keyboard shortcut for the "Convert" button.</p>
 <style>
     body {
@@ -44,7 +46,6 @@
 
     .column {
         float: left;
-        overflow: auto; /* Enable scrolling if content overflows */
         padding: 20px;
         box-sizing: border-box;
     }
@@ -79,12 +80,19 @@
     }
 
     textarea {
-        font-family: 'Roboto', sans-serif;
+        font-family: 'JetBrains Mono', Consolas, monospace;
         font-size: 16px;
+        tab-size: 1;
         border: 1px solid #ccc;
         border-radius: 5px;
         padding: 10px;
-        resize: vertical;
+        resize: both;
+        min-width: 300px;
+        min-height: 200px;
+    }
+
+    textarea[name="inputField"] {
+        overflow-y: scroll;
     }
 </style>
 <script language="javascript">
@@ -99,37 +107,73 @@
         return str.replace(/([a-zA-Z])\w*/g,"$1");
     }     
 
-function insertLineBreaks(textarea, charLimit) {
-    const lines = textarea.value.split('\n');
-    let result = '';
+function updateInputColumns(textarea) {
+    const style = window.getComputedStyle(textarea);
+    if (!textarea.style.width) {
+        const outerWidth = textarea.getBoundingClientRect().width;
+        textarea.style.width = (outerWidth - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth)
+            - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)) + 'px';
+    }
 
-    lines.forEach(line => {
-        const words = line.split(' ');
-        let currentLine = words[0];
+    const measure = document.createElement('span');
+    measure.style.font = style.font;
+    measure.style.position = 'absolute';
+    measure.style.visibility = 'hidden';
+    measure.style.whiteSpace = 'pre';
+    measure.textContent = 'M'.repeat(100);
+    document.body.appendChild(measure);
+    const charWidth = measure.getBoundingClientRect().width / 100;
+    measure.remove();
 
-        for (let i = 1; i < words.length; i++) {
-            if (currentLine.length + words[i].length + 1 > charLimit) {
-                result += currentLine + '\n';
-                currentLine = words[i];
-            } else {
-                currentLine += ' ' + words[i];
-            }
-        }
-        
-        result += currentLine + '\n';
-    });
-
-    textarea.value = result.trim();
+    const contentWidth = parseFloat(style.width);
+    const columns = Math.max(1, Math.floor(contentWidth / charWidth));
+    if (textarea.cols !== columns) {
+        textarea.cols = columns;
+    }
+    return columns;
 }
 
-    function adjustColumnHeight() {
-        const titleHeight = document.querySelector('h1').offsetHeight;
-        const margin = 75; // Adjust this value for extra space around the columns
-        const availableHeight = window.innerHeight - titleHeight - margin;
+function insertLineBreaks(textarea, charLimit) {
+    const result = [];
 
-        const columns = document.querySelectorAll('.column');
-        columns.forEach(column => {
-            column.style.height = availableHeight + 'px';
+    textarea.value.split('\n').forEach(line => {
+        let remaining = Array.from(line);
+        while (remaining.length > charLimit) {
+            let breakAt = -1;
+            for (let i = charLimit; i > 0; i--) {
+                if ((remaining[i] === ' ' || remaining[i] === '\t') &&
+                    remaining.slice(0, i).some(char => char !== ' ' && char !== '\t')) {
+                    breakAt = i;
+                    break;
+                }
+            }
+
+            if (breakAt < 0) {
+                breakAt = charLimit;
+                result.push(remaining.slice(0, breakAt).join(''));
+                remaining = remaining.slice(breakAt);
+            } else {
+                result.push(remaining.slice(0, breakAt).join(''));
+                remaining = remaining.slice(breakAt + 1);
+            }
+        }
+        result.push(remaining.join(''));
+    });
+
+    textarea.value = result.join('\n');
+}
+
+    function syncScroll() {
+        const inputField = document.getElementsByName('inputField')[0];
+        const outputField = document.getElementById('oneletteroutput');
+        
+        // Sync vertical scroll
+        inputField.addEventListener('scroll', () => {
+            outputField.scrollTop = inputField.scrollTop;
+        });
+        
+        outputField.addEventListener('scroll', () => {
+            inputField.scrollTop = outputField.scrollTop;
         });
     }
     
@@ -139,25 +183,28 @@ function insertLineBreaks(textarea, charLimit) {
         const tempElement = document.createElement('span');
         tempElement.style.visibility = 'hidden';
         tempElement.style.font = window.getComputedStyle(outputTextarea, null).getPropertyValue('font');
+        tempElement.style.whiteSpace = 'pre';
         document.body.appendChild(tempElement);
 
         let maxWidth = 0;
         lines.forEach(line => {
-            tempElement.innerText = line;
+            tempElement.textContent = line;
             maxWidth = Math.max(maxWidth, tempElement.offsetWidth);
         });
 
         document.body.removeChild(tempElement);
-        outputTextarea.style.width = (maxWidth + 10) + 'px'; // Add a little extra width for better appearance
+        outputTextarea.style.width = (maxWidth + 20) + 'px';
     }
     
 
-    // Adjust column height on page load
-    window.addEventListener('load', adjustColumnHeight);
+    window.addEventListener('load', function() {
+        syncScroll();
+        const inputField = document.getElementsByName('inputField')[0];
+        updateInputColumns(inputField);
+        new ResizeObserver(() => updateInputColumns(inputField)).observe(inputField);
+        document.fonts.ready.then(() => updateInputColumns(inputField));
+    });
 
-    // Adjust column height when the window is resized
-    window.addEventListener('resize', adjustColumnHeight);
-    
         function triggerConvert() {
         const convertButton = document.querySelector('input[value="Convert"]');
         convertButton.click();
@@ -174,9 +221,23 @@ function insertLineBreaks(textarea, charLimit) {
     
   function processText() {
   	const inputField = document.getElementsByName('inputField')[0];
-  	const charLimit = 50; // Set this to the desired character limit per line
+  	const outputField = document.getElementById('oneletteroutput');
+  	const charLimit = updateInputColumns(inputField);
+  	
+  	// Apply line breaks to input (respects existing newlines)
   	insertLineBreaks(inputField, charLimit);
-  	document.getElementById('oneletteroutput').value = firstLetter(inputField.value);
+  	
+  	// Get the lines from the formatted input
+  	let lines = inputField.value.split('\n');
+  	
+  	// Apply firstLetter transformation to each line
+  	const transformedLines = lines.map(line => {
+  		return firstLetter(line);
+  	});
+  	
+  	// Set the output with the exact same line structure
+  	outputField.value = transformedLines.join('\n');
+	
   	adjustOutputColumnWidth();
   }
 
