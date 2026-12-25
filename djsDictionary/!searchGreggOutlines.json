@@ -129985,6 +129985,11 @@
         "notes": ""
     },
     {
+        "text": "seasonal",
+        "gst": "s-e-s-n-l",
+        "notes": ""
+    },
+    {
         "text": "seasonable",
         "gst": "s-e-s-n-b",
         "notes": ""
@@ -130825,6 +130830,17 @@
         "notes": ""
     },
     {
+        "text": "self-defense",
+        "gst": "s/df-e-n-s",
+        "notes": ""
+    },
+    {
+        "text": "self-destruction",
+        "gst": "s-e-ld-t-s-t-r-sh",
+        "notes": ""
+    },
+
+    {
         "text": "self-discipline",
         "gst": "s2/d-e-s-p-e-n-e-k",
         "notes": ""
@@ -130832,6 +130848,11 @@
     {
         "text": "self-distrust",
         "gst": "s/d-s-t-r-u-s-t",
+        "notes": ""
+    },
+    {
+        "text": "self-determination",
+        "gst": "s/td-e-mn-sh",
         "notes": ""
     },
     {
@@ -131065,42 +131086,42 @@
         "notes": ""
     },
     {
-        "text": "selfcomposed",
+        "text": "self-composed",
         "gst": "s2/k-m-o-p-s",
         "notes": ""
     },
     {
-        "text": "selfconsciousness",
+        "text": "self-consciousness",
         "gst": "s2/k-sh-u-s-n-e-s",
         "notes": ""
     },
     {
-        "text": "selfdeceit",
+        "text": "self-deceit",
         "gst": "s2/d-e-s-i-t-s",
         "notes": ""
     },
     {
-        "text": "selfdenial",
+        "text": "self-denial",
         "gst": "s2/tn-ie-l",
         "notes": ""
     },
     {
-        "text": "selfesteem",
+        "text": "self-esteem",
         "gst": "s2/s-e-tm-e",
         "notes": ""
     },
     {
-        "text": "selfevident",
+        "text": "self-evident",
         "gst": "s2/e-v-tn-t",
         "notes": ""
     },
     {
-        "text": "selfexamination",
+        "text": "self-examination",
         "gst": "s2/e-s-a-mn-sh",
         "notes": ""
     },
     {
-        "text": "selfexplanatory",
+        "text": "self-explanatory",
         "gst": "s2/e-s-p-l-a-n-t-r-e",
         "notes": ""
     },
@@ -131125,42 +131146,42 @@
         "notes": ""
     },
     {
-        "text": "selflimited",
+        "text": "self-limited",
         "gst": "s2/l-i-m-td",
         "notes": ""
     },
     {
-        "text": "selfliqurdating",
+        "text": "self-liquidating",
         "gst": "s2/l-e-k-w-e-d-a-t-h",
         "notes": ""
     },
     {
-        "text": "selflove",
+        "text": "self-love",
         "gst": "s2/l-o-v",
         "notes": ""
     },
     {
-        "text": "selfmade",
+        "text": "self-made",
         "gst": "s2/m-a-d",
         "notes": ""
     },
     {
-        "text": "selfmastery",
+        "text": "self-mastery",
         "gst": "s2/m-a-s-t-r-e",
         "notes": ""
     },
     {
-        "text": "selfpossessed",
+        "text": "self-possessed",
         "gst": "s-p-l-f-a-s-f-s",
         "notes": ""
     },
     {
-        "text": "selfrating",
+        "text": "self-rating",
         "gst": "s2/r-a-t-h",
         "notes": ""
     },
     {
-        "text": "selfreading",
+        "text": "self-reading",
         "gst": "s2/r-e-d-h",
         "notes": ""
     },
@@ -131170,27 +131191,27 @@
         "notes": ""
     },
     {
-        "text": "selfstarter",
+        "text": "self-starter",
         "gst": "s2/t-s-t-r-a-t-r",
         "notes": ""
     },
     {
-        "text": "selfstudy",
+        "text": "self-study",
         "gst": "s2/s-td-e",
         "notes": ""
     },
     {
-        "text": "selfstyled",
+        "text": "self-styled",
         "gst": "s2/s-t-i-ld",
         "notes": ""
     },
     {
-        "text": "selfsufficiency",
+        "text": "self-sufficiency",
         "gst": "s2/s-u-f-e-sh-s-e",
         "notes": ""
     },
     {
-        "text": "selfwinding",
+        "text": "self-winding",
         "gst": "s2/u-i-nt-h",
         "notes": ""
     },
@@ -131210,22 +131231,7 @@
         "notes": ""
     },
     {
-        "text": "seltdefense",
-        "gst": "s/df-e-n-s",
-        "notes": ""
-    },
-    {
-        "text": "seltdestruction",
-        "gst": "s-e-ld-t-s-t-r-sh",
-        "notes": ""
-    },
-    {
-        "text": "seltdetermination",
-        "gst": "s/td-e-mn-sh",
-        "notes": ""
-    },
-    {
-        "text": "seltsufficient",
+        "text": "self-sufficient",
         "gst": "s/s-u-f-e-sh-t",
         "notes": ""
     },
@@ -131235,7 +131241,7 @@
         "notes": ""
     },
     {
-        "text": "selyyage",
+        "text": "selvage",
         "gst": "s-e-l-v-j",
         "notes": ""
     },
