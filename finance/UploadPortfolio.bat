@@ -1,5 +1,5 @@
 :: Portfolio CSV Upload Script
-:: Uploads any selected CSV file to HostGator as Portfolios.csv and asks if you want to delete source file
+:: Uploads any selected CSV file to GitHub as finance/Portfolios.csv
 @echo off
-cd /d "D:\HostGatorFiles\public_html\notes\finance"
-powershell.exe -ExecutionPolicy Bypass -File "D:\HostGatorFiles\public_html\notes\finance\upload-portfolio.ps1"
+cd /d "%~dp0"
+powershell.exe -ExecutionPolicy Bypass -File "%~dp0upload-portfolio.ps1"

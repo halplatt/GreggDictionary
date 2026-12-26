@@ -1,66 +1,19 @@
-# Portfolio CSV Upload Setup Guide
+# Portfolio CSV Upload
 
-## What You Have Now:
-- ✅ PowerShell script: `D:\HostGatorFiles\public_html\notes\finance\upload-portfolio.ps1`
-- ✅ Configuration file: `D:\HostGatorFiles\public_html\notes\finance\ftp-config.json`
-- ✅ Easy launcher: `D:\HostGatorFiles\public_html\notes\finance\UploadPortfolio.bat`
-- ✅ Auto-delete launcher: `D:\HostGatorFiles\public_html\notes\finance\UploadAndDelete.bat`
-- ✅ Backup launcher: `Documents\UploadPortfolio.bat`
+`UploadPortfolio.bat` launches `upload-portfolio.ps1` from this folder. The script asks you to select a CSV file and uploads it as `finance/Portfolios.csv` to the GitHub repository configured as this folder's `origin` remote. It targets the repository's default branch.
 
-## 🎯 **NEW FEATURE: File Selection**
-The script now prompts you to select ANY CSV file and uploads it as `Portfolios.csv`!
-- No need to rename files
-- No need to move files to the finance folder
-- Pick the most recent file from anywhere on your computer
+## Setup
 
-## Quick Setup Steps:
+Create a GitHub token with **Contents: read and write** permission for the repository. Set it in the environment as `GH_TOKEN` or `GITHUB_TOKEN` before launching the batch file. The script reads the token from the environment and does not save it in the repository or a config file.
 
-### 1. Edit Your FTP Configuration
-Open: `D:\HostGatorFiles\public_html\notes\finance\ftp-config.json`
+In Windows, add `GH_TOKEN` as a user environment variable (search Start for **Edit environment variables for your account**), then open a new terminal before launching the batch file. Do not put the token in this repository or in a checked-in config file.
 
-Replace these values with your actual HostGator details:
-```json
-{
-    "FtpUsername": "your-actual-ftp-username",
-    "FtpPassword": "your-actual-ftp-password",
-    "RemotePath": "/public_html/notes/finance/",
-    "FtpServer": "your-actual-domain.com",
-    "LocalFilePath": "C:\\path\\to\\your\\actual\\Portfolios.csv",
-    "UsePassiveMode": true
-}
-```
+The script requires Git to be installed and the folder to be inside a GitHub clone with an `origin` remote. The token must be authorized to update the default branch; branch protection rules may require a pull request instead.
 
-### 2. Find Your HostGator FTP Info
-Login to HostGator cPanel → File Manager → FTP Accounts
-- **Server**: Usually your domain name
-- **Username**: Your FTP username 
-- **Port**: Usually 21 (standard FTP)
+## Usage
 
-### 3. Daily Usage
-**Option A**: Double-click `UploadPortfolio.bat` (in finance folder)
-**Option B**: Double-click `UploadPortfolio.bat` (in Documents folder)
-**Option C**: Run in PowerShell: `D:\HostGatorFiles\public_html\notes\finance\upload-portfolio.ps1`
-
-## Features:
-- 🔒 **Convenient**: Password stored in config file (no prompts)
-- 📊 **Info Display**: Shows file size, date modified
-- ✅ **Error Handling**: Clear success/failure messages
-- 🎨 **Colorful Output**: Easy to read status updates
-- ⚡ **Fast**: Direct FTP upload, no browser needed
-
-## Troubleshooting:
-- **"File not found"**: Update LocalFilePath in config.json
-- **"Connection failed"**: Check FtpServer and FtpUsername
-- **"Access denied"**: Verify FTP password and permissions
-- **"Passive mode issues"**: Set UsePassiveMode to false
-
-## Daily Workflow:
-
-1. Generate your CSV file (anywhere on your computer)
-2. Double-click `UploadPortfolio.bat` or `UploadAndDelete.bat`
-3. **File dialog opens** - select your CSV file
-4. Script uploads it as `Portfolios.csv` to HostGator
-5. Choose whether to delete the source file (if using UploadPortfolio.bat)
-6. Done! ✅
-
-**Time saved**: ~2-3 minutes daily = ~10-15 hours per year!
+1. Generate or locate the CSV file.
+2. Run `UploadPortfolio.bat`.
+3. Select the CSV file in the file dialog.
+4. The script uploads it as `finance/Portfolios.csv` and saves a local copy in this folder.
+5. After a successful upload, choose whether to delete the selected source file. If the upload fails, the source file is kept.
